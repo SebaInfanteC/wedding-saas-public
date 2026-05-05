@@ -1,0 +1,16 @@
+<div class="card">
+  <h2>Plan</h2>
+  <p class="muted">Estado del plan actual (mock). En producción vendrá de /api/billing/subscription.</p>
+
+  <div class="plan">
+    <div class="name">{{ plan.name }}</div>
+    <div class="price">{{ plan.price }}</div>
+    <div class="muted">{{ plan.renewal }}</div>
+
+    <ul>
+      <li *ngFor="let f of plan.features">{{ f }}</li>
+    </ul>
+
+    <button class="btn" (click)="upgrade()">Mejorar plan</button>
+  </div>
+</div>

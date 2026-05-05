@@ -1,0 +1,24 @@
+<div class="wrap">
+  <div class="card">
+    <h1>Dashboard de los novios</h1>
+    <p class="muted">MVP (login simulado). Luego se conecta con Spring Boot + JWT.</p>
+
+    <form (ngSubmit)="submit()">
+      <label>
+        Email
+        <input name="email" [(ngModel)]="email" type="email" />
+      </label>
+
+      <label>
+        Contraseña
+        <input name="password" [(ngModel)]="password" type="password" />
+      </label>
+
+      <button type="submit">Entrar</button>
+    </form>
+
+    <div class="hint">
+      <a routerLink="/app/overview">Entrar directo (modo demo)</a>
+    </div>
+  </div>
+</div>

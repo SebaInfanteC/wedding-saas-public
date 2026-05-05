@@ -1,0 +1,40 @@
+<div class="grid">
+  <div class="card">
+    <h2>Estado general</h2>
+    <p class="muted">Resumen rápido del sitio y del RSVP (mock).</p>
+
+    <div class="stats">
+      <div class="stat" *ngFor="let s of stats">
+        <div class="value">{{ s.value }}</div>
+        <div class="label muted">{{ s.label }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Checklist de publicación</h2>
+    <p class="muted">Lo mínimo para que el sitio se vea completo.</p>
+
+    <ul class="checklist">
+      <li *ngFor="let c of checklist">
+        <span class="dot" [class.done]="c.done"></span>
+        <span>{{ c.label }}</span>
+      </li>
+    </ul>
+
+    <div class="actions">
+      <a class="btn secondary" routerLink="/app/site">Editar sitio</a>
+      <a class="btn" routerLink="/app/modules">Gestionar módulos</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Próximos pasos (MVP)</h2>
+    <ol class="muted">
+      <li>Configurar datos del evento (fecha/ubicación).</li>
+      <li>Subir fotos para portada/galería.</li>
+      <li>Cargar invitados y habilitar confirmaciones.</li>
+      <li>Publicar y compartir enlace.</li>
+    </ol>
+  </div>
+</div>

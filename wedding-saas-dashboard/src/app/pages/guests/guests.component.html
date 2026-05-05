@@ -1,0 +1,40 @@
+<div class="card">
+  <div class="row">
+    <div>
+      <h2>Invitados</h2>
+      <p class="muted">Carga simple + estado RSVP (mock). Luego se conecta a endpoints REST.</p>
+    </div>
+
+    <button class="btn" (click)="save()">Guardar</button>
+  </div>
+
+  <div class="adder">
+    <input placeholder="Nombre" [(ngModel)]="newGuestName" />
+    <input placeholder="Email (opcional)" [(ngModel)]="newGuestEmail" />
+    <button class="btn secondary" (click)="add()">Agregar</button>
+  </div>
+
+  <div class="table">
+    <div class="thead">
+      <div>Nombre</div>
+      <div>Email</div>
+      <div>Estado</div>
+      <div></div>
+    </div>
+
+    <div class="trow" *ngFor="let g of guests; let i = index">
+      <div class="name">{{ g.name }}</div>
+      <div class="muted">{{ g.email || '-' }}</div>
+      <div>
+        <select [(ngModel)]="g.status">
+          <option value="PENDING">Pendiente</option>
+          <option value="YES">Sí</option>
+          <option value="NO">No</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn small danger" (click)="remove(i)">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>

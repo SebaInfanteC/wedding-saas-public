@@ -1,0 +1,67 @@
+<div class="grid">
+  <div class="card">
+    <div class="row">
+      <div>
+        <h2>Configuración del sitio</h2>
+        <p class="muted">Datos esenciales que se renderizan en el sitio público (Next.js).</p>
+      </div>
+
+      <button class="btn" (click)="save()">Guardar</button>
+    </div>
+
+    <div class="form">
+      <label>
+        Nombre novia
+        <input [(ngModel)]="brideName" />
+      </label>
+
+      <label>
+        Nombre novio
+        <input [(ngModel)]="groomName" />
+      </label>
+
+      <label>
+        Fecha del evento
+        <input type="date" [(ngModel)]="eventDate" />
+      </label>
+
+      <label>
+        Ciudad
+        <input [(ngModel)]="city" />
+      </label>
+
+      <label>
+        Lugar
+        <input [(ngModel)]="venue" />
+      </label>
+
+      <label class="full">
+        Mensaje de bienvenida
+        <textarea rows="4" [(ngModel)]="welcomeMessage"></textarea>
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Publicación</h2>
+    <p class="muted">
+      Publicar habilita que el sitio sea visible para invitados. Despublicar retorna 404 o una pantalla privada.
+    </p>
+
+    <div class="publish">
+      <div class="state">
+        <div class="label muted">Estado</div>
+        <div class="value" [class.on]="published">{{ published ? 'Publicado' : 'Borrador' }}</div>
+      </div>
+
+      <button class="btn secondary" (click)="togglePublished()">
+        {{ published ? 'Despublicar' : 'Publicar' }}
+      </button>
+    </div>
+
+    <div class="link">
+      <div class="muted">Enlace público</div>
+      <code>https://www.sitio-principal.com/w/demo</code>
+    </div>
+  </div>
+</div>

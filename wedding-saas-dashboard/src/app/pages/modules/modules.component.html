@@ -1,0 +1,36 @@
+<div class="card">
+  <div class="row">
+    <div>
+      <h2>Módulos</h2>
+      <p class="muted">
+        Activa/desactiva secciones del sitio y define el orden. (En el backend esto vive como configuración por boda).
+      </p>
+    </div>
+
+    <button class="btn" (click)="save()">Guardar</button>
+  </div>
+
+  <div class="list">
+    <div class="item" *ngFor="let m of modules; let i = index">
+      <div class="left">
+        <div class="name">{{ m.name }}</div>
+        <div class="desc muted">{{ m.description }}</div>
+        <div class="key muted">key: {{ m.key }}</div>
+      </div>
+
+      <div class="right">
+        <label class="toggle">
+          <input type="checkbox" [(ngModel)]="m.enabled" />
+          <span>Activo</span>
+        </label>
+
+        <div class="order">
+          <button class="btn small secondary" (click)="move(i, -1)" [disabled]="i === 0">↑</button>
+          <button class="btn small secondary" (click)="move(i, 1)" [disabled]="i === modules.length - 1">
+            ↓
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

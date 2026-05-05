@@ -1,0 +1,43 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">W</div>
+      <div class="meta">
+        <div class="title">Wedding SaaS</div>
+        <div class="subtitle">Dashboard</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a routerLink="/app/overview" routerLinkActive="active">Resumen</a>
+      <a routerLink="/app/site" routerLinkActive="active">Sitio</a>
+      <a routerLink="/app/modules" routerLinkActive="active">Módulos</a>
+      <a routerLink="/app/guests" routerLinkActive="active">Invitados / RSVP</a>
+      <a routerLink="/app/plan" routerLinkActive="active">Plan</a>
+      <a routerLink="/login" class="muted">Cerrar sesión</a>
+    </nav>
+
+    <div class="footer">
+      <div class="small muted">MVP · datos mock</div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="wedding-name">Camila & Diego</div>
+        <div class="wedding-slug muted">/w/demo</div>
+      </div>
+
+      <div class="topbar-right">
+        <a class="btn" href="http://localhost:3000/w/demo" target="_blank" rel="noreferrer">
+          Ver sitio público
+        </a>
+      </div>
+    </header>
+
+    <section class="page">
+      <router-outlet />
+    </section>
+  </main>
+</div>
