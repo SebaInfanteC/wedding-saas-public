@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -10,14 +11,26 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './login.component.css',
 })
 export class LoginComponent {
-  email = 'demo@wedding.test';
-  password = 'demo';
+  email = '';
+  password = '';
+  errorMessage = '';
+  loading = false;
 
-  constructor(private readonly router: Router) {}
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
   submit() {
-    // MVP: login fake (luego: Spring Boot + JWT + refresh)
-    localStorage.setItem('wedding_demo_auth', '1');
-    this.router.navigateByUrl('/app/overview');
+    if (!this.email || !this.password) return;
+
+    this.loading = true;
+    this.errorMessage = '';
+
+    this.auth.login({ email: this.email, password: this.password }).subscribe({
+      next: () => this.router.navigateByUrl('/app/overview'),
+      error: () => {
+        this.errorMessage = 'Credenciales incorrectas. Intenta de nuevo.';
+        this.loading = false;
+      },
+    });
   }
 }

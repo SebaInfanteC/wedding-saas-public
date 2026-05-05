@@ -6,6 +6,7 @@ import { SiteComponent } from './pages/site/site.component';
 import { ModulesComponent } from './pages/modules/modules.component';
 import { GuestsComponent } from './pages/guests/guests.component';
 import { PlanComponent } from './pages/plan/plan.component';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'app' },
@@ -15,6 +16,7 @@ export const routes: Routes = [
   {
     path: 'app',
     component: AppShellComponent,
+    canActivate: [authGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'overview' },
       { path: 'overview', component: OverviewComponent },
@@ -25,5 +27,5 @@ export const routes: Routes = [
     ],
   },
 
-  { path: '**', redirectTo: 'app' },
+  { path: '**', redirectTo: 'login' },
 ];
